@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Senhas</title>
+
+  <style>
+    body {
+      background: black;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    .senha {
+      font-size: 100px;
+      margin: 20px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 20px;
+      margin: 5px;
+      border-radius: 10px;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Senhas</h1>
+
+<div class="senha" id="senha">---</div>
+<div id="tipo">Aguardando</div>
+
+<br>
+
+<button onclick="chamarHomem()">Homem</button>
+<button onclick="chamarMulher()">Mulher</button>
+
+<br><br>
+
+<button onclick="chamarPrioridadeHomem()">Prioridade Homem</button>
+<button onclick="chamarPrioridadeMulher()">Prioridade Mulher</button>
+
+<br><br>
+
+<button onclick="resetar()">Resetar</button>
+
+<script>
+let contadorH = 1;
+let contadorM = 1;
+let prioridadeH = 1;
+let prioridadeM = 1;
+
+function chamarHomem() {
+  document.getElementById("senha").innerText = "H-" + contadorH;
+  document.getElementById("tipo").innerText = "Homem";
+  contadorH++;
+}
+
+function chamarMulher() {
+  document.getElementById("senha").innerText = "M-" + contadorM;
+  document.getElementById("tipo").innerText = "Mulher";
+  contadorM++;
+}
+
+function chamarPrioridadeHomem() {
+  document.getElementById("senha").innerText = "PH-" + prioridadeH;
+  document.getElementById("tipo").innerText = "Prioridade Homem";
+  prioridadeH++;
+}
+
+function chamarPrioridadeMulher() {
+  document.getElementById("senha").innerText = "PM-" + prioridadeM;
+  document.getElementById("tipo").innerText = "Prioridade Mulher";
+  prioridadeM++;
+}
+
+function resetar() {
+  document.getElementById("senha").innerText = "---";
+  document.getElementById("tipo").innerText = "Aguardando";
+  contadorH = 1;
+  contadorM = 1;
+  prioridadeH = 1;
+  prioridadeM = 1;
+}
+</script>
+
+</body>
+</html>
