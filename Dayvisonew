@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel de Senhas</title>
+
+<style>
+body {
+  background: black;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+/* SENHA GRANDE */
+.senha {
+  font-size: 180px;
+  margin: 20px;
+}
+
+#tipo {
+  font-size: 40px;
+  margin-bottom: 30px;
+}
+
+/* BOTÕES GRANDES */
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+button {
+  padding: 30px;
+  font-size: 30px;
+  border-radius: 15px;
+  border: none;
+  background: #222;
+  color: white;
+}
+
+/* BOTÃO SELECIONADO */
+button:focus {
+  outline: 4px solid yellow;
+  background: #444;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Senhas</h1>
+
+<div class="senha" id="senha">---</div>
+<div id="tipo">Aguardando</div>
+
+<div class="container">
+  <button onclick="chamarHomem()">Homem</button>
+  <button onclick="chamarMulher()">Mulher</button>
+  <button onclick="chamarPrioridadeHomem()">Prioridade H</button>
+  <button onclick="chamarPrioridadeMulher()">Prioridade M</button>
+  <button onclick="resetar()">Resetar</button>
+</div>
+
+<script>
+let contadorH = 1;
+let contadorM = 1;
+let prioridadeH = 1;
+let prioridadeM = 1;
+
+const botoes = document.querySelectorAll("button");
+let indice = 0;
+
+// Foco inicial
+botoes[indice].focus();
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowRight") {
+    indice = (indice + 1) % botoes.length;
+    botoes[indice].focus();
+  }
+  if (e.key === "ArrowLeft") {
+    indice = (indice - 1 + botoes.length) % botoes.length;
+    botoes[indice].focus();
+  }
+  if (e.key === "ArrowDown") {
+    indice = (indice + 2) % botoes.length;
+    botoes[indice].focus();
+  }
+  if (e.key === "ArrowUp") {
+    indice = (indice - 2 + botoes.length) % botoes.length;
+    botoes[indice].focus();
+  }
+  if (e.key === "Enter") {
+    botoes[indice].click();
+  }
+});
+
+function chamarHomem() {
+  document.getElementById("senha").innerText = "H-" + contadorH;
+  document.getElementById("tipo").innerText = "Homem";
+  contadorH++;
+}
+
+function chamarMulher() {
+  document.getElementById("senha").innerText = "M-" + contadorM;
+  document.getElementById("tipo").innerText = "Mulher";
+  contadorM++;
+}
+
+function chamarPrioridadeHomem() {
+  document.getElementById("senha").innerText = "PH-" + prioridadeH;
+  document.getElementById("tipo").innerText = "Prioridade Homem";
+  prioridadeH++;
+}
+
+function chamarPrioridadeMulher() {
+  document.getElementById("senha").innerText = "PM-" + prioridadeM;
+  document.getElementById("tipo").innerText = "Prioridade Mulher";
+  prioridadeM++;
+}
+
+function resetar() {
+  document.getElementById("senha").innerText = "---";
+  document.getElementById("tipo").innerText = "Aguardando";
+  contadorH = 1;
+  contadorM = 1;
+  prioridadeH = 1;
+  prioridadeM = 1;
+}
+</script>
+
+</body>
+</html>
